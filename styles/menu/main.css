@@ -1,1 +1,165 @@
 @import url(normalize.css);
+
+:root {
+    color-scheme: dark;
+    font-family: Arial, sans-serif;
+    background: #10121b;
+    color: #f5f6fa;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 50% 0, rgba(64, 74, 138, 0.28), transparent 58%),
+        #10121b;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+    place-items: center;
+    padding: 24px;
+}
+
+.screen {
+    width: min(100%, 760px);
+    min-width: 0;
+    padding: clamp(24px, 6vw, 56px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    background: rgba(24, 27, 41, 0.94);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.screen[hidden] {
+    display: none;
+}
+
+.menu-screen,
+.join-screen {
+    max-width: 520px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: #aab3ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(28px, 6vw, 42px);
+    line-height: 1.1;
+}
+
+.screen__description {
+    margin: 16px 0 28px;
+    color: #aeb2c3;
+    line-height: 1.5;
+}
+
+.menu-actions {
+    display: grid;
+    gap: 12px;
+}
+
+.button {
+    min-height: 52px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    background: #292d40;
+    color: #f5f6fa;
+    font-weight: 700;
+    transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    background: #343950;
+}
+
+.button:focus-visible,
+.back-button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #aab3ff;
+    outline-offset: 3px;
+}
+
+.button--primary {
+    border-color: #6574f5;
+    background: #5665e8;
+}
+
+.button--primary:hover {
+    background: #6876f0;
+}
+
+.back-button {
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: #c7cbda;
+    font-weight: 700;
+}
+
+.join-screen > .back-button {
+    margin: -12px 0 28px;
+}
+
+.join-form {
+    display: grid;
+    gap: 12px;
+}
+
+.join-form label {
+    color: #d4d7e2;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.join-form input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    background: #151824;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.connection-error {
+    margin: 16px 0 0;
+    color: #ff9eaa;
+}
+
+@media (max-width: 560px) {
+    .app {
+        padding: 14px;
+    }
+
+    .screen {
+        border-radius: 18px;
+    }
+}

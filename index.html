@@ -1,12 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Платформенная битва</title>
     <link rel="stylesheet" href="styles/menu/main.css">
+    <link rel="stylesheet" href="styles/game/index.css">
 </head>
 <body>
-    <a href="/game.html">Locale</a>
+    <main class="app">
+        <section class="screen menu-screen" id="menu-screen" aria-labelledby="menu-title">
+            <p class="eyebrow">АРКАДА ДЛЯ ДРУЗЕЙ</p>
+            <h1 id="menu-title">Платформенная битва</h1>
+            <p class="screen__description">Собирайте подарки и опередите соперника.</p>
+            <nav class="menu-actions" aria-label="Режим игры">
+                <button class="button button--primary" id="play-local" type="button">Играть локально</button>
+                <button class="button" id="create-room" type="button">Создать комнату</button>
+                <button class="button" id="show-join" type="button">Присоединиться</button>
+            </nav>
+        </section>
+
+        <section class="screen join-screen" id="join-screen" aria-labelledby="join-title" hidden>
+            <button class="back-button" id="join-back" type="button">← Главное меню</button>
+            <p class="eyebrow">ОНЛАЙН-ИГРА</p>
+            <h1 id="join-title">Присоединиться к комнате</h1>
+            <p class="screen__description">Введите шестизначный код комнаты.</p>
+            <form id="join-room" class="join-form">
+                <label for="room-code">Код комнаты</label>
+                <input id="room-code" name="room-code" maxlength="6" minlength="6" pattern="[A-Za-z0-9]{6}" placeholder="Например, A2BC34" autocomplete="off" required>
+                <button class="button button--primary" type="submit">Подключиться</button>
+            </form>
+        </section>
+
+        <section class="screen game-screen" id="game-screen" aria-labelledby="game-title" hidden>
+            <header class="game-header">
+                <div>
+                    <p class="eyebrow">ПЛАТФОРМЕННАЯ БИТВА</p>
+                    <h1 id="game-title">Локальная игра</h1>
+                </div>
+                <button class="back-button" id="menu-back" type="button">Главное меню</button>
+            </header>
+            <p class="connection-status" id="connection-status" role="status">Локальная игра · стрелки и WASD</p>
+            <div class="main">
+                <div class="count" aria-label="Очки красного игрока"><span id="count2">0</span><span>/ 50</span></div>
+                <canvas id="canvas" width="700" height="500">Ваш браузер не поддерживает canvas.</canvas>
+                <div class="count" aria-label="Очки синего игрока"><span id="count1">0</span><span>/ 50</span></div>
+            </div>
+            <p class="controls-hint">Синий игрок: стрелки · Красный игрок: A / D и W</p>
+        </section>
+    </main>
+
+    <div class="result-modal" hidden>
+        <div class="result-modal__content">
+            <p class="result-modal__result">Победа</p>
+            <button class="result-modal__new-game-button" type="button">Играть снова</button>
+        </div>
+    </div>
+    <script src="js/main.js" type="module"></script>
 </body>
 </html>

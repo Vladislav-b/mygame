@@ -4,6 +4,7 @@ import { gift, resetGift } from "./gift.js"
 import { resetCount } from "./counts.js"
 
 const status = document.querySelector("#connection-status")
+const gameTitle = document.querySelector("#game-title")
 
 let socket = null
 let online = false
@@ -25,17 +26,20 @@ function updateGameState(state) {
     Object.assign(gift, state.gift)
 
     if (state.winner) {
+        gameTitle.textContent = "Игра завершена"
         setStatus(`Комната ${roomCode} · победил ${state.winner === 1 ? "синий" : "красный"} игрок`)
     } else if (state.started) {
+        gameTitle.textContent = `Комната ${roomCode}`
         setStatus(`Комната ${roomCode} · вы ${playerId === 1 ? "синий игрок (стрелки)" : "красный игрок (WASD)"}`)
     } else {
+        gameTitle.textContent = `Комната ${roomCode}`
         setStatus(`Комната ${roomCode} · ожидание второго игрока`)
     }
 }
 
 export function startOnline(action, code = "") {
     if (window.location.protocol === "file:") {
-        setStatus("Для онлайн-игры запустите сервер командой npm start и откройте http://localhost:3000/game.html.")
+        setStatus("Для онлайн-игры запустите сервер командой npm start и откройте http://localhost:3000.")
         return
     }
 
