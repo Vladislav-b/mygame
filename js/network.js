@@ -30,7 +30,7 @@ function updateGameState(state) {
         setStatus(`Комната ${roomCode} · победил ${state.winner === 1 ? "синий" : "красный"} игрок`)
     } else if (state.started) {
         gameTitle.textContent = `Комната ${roomCode}`
-        setStatus(`Комната ${roomCode} · вы ${playerId === 1 ? "синий игрок (стрелки)" : "красный игрок (WASD)"}`)
+        setStatus(`Комната ${roomCode} · вы ${playerId === 1 ? "синий игрок (стрелки)" : "красный игрок (WAD)"}`)
     } else {
         gameTitle.textContent = `Комната ${roomCode}`
         setStatus(`Комната ${roomCode} · ожидание второго игрока`)
@@ -120,7 +120,7 @@ export function returnToLocalGame() {
     resetCount()
     resetPlsyers()
     resetGift()
-    setStatus("Локальная игра · стрелки и WASD")
+    setStatus("Локальная игра · стрелки и WAD")
 }
 
 export function isOnline() {
