@@ -1,0 +1,36 @@
+.result-modal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+.result-modal__content {
+    background-color: rgba(19, 2, 255, 0.5);
+    width: 300px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.result-modal__result {
+    margin-bottom: 30px;
+    color: white;
+    font-size: 30px;
+}
+
+.result-modal__new-game-button {
+    background-color: chocolate;
+    color: azure;
+}
+
+.result-modal[hidden] {
+  display: none;
+}
