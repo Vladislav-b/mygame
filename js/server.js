@@ -6,24 +6,30 @@ const { WebSocketServer, WebSocket } = require("ws")
 const HOST = process.env.HOST || "0.0.0.0"
 const PORT = Number(process.env.PORT) || 3000
 const ROOT = path.resolve(__dirname, "..")
+const WORLD_WIDTH = 800
+const WORLD_HEIGHT = 576
 const rooms = new Map()
 const TARGET_SCORE = 50
 const TICK_RATE = 1 / 60
 const SNAPSHOT_INTERVAL = 3
 const PLATFORMS = [
-    { x: 0, y: 480, width: 700, height: 20 },
-    { x: 80, y: 420, width: 200, height: 20 },
-    { x: 370, y: 350, width: 100, height: 20 }
+    { x: 0, y: WORLD_HEIGHT - 32, width: WORLD_WIDTH, height: 32 },
+    { x: 64, y: 464, width: 192, height: 32 },
+    { x: 544, y: 464, width: 192, height: 32 },
+    { x: 304, y: 400, width: 192, height: 32 },
+    { x: 176, y: 320, width: 160, height: 32 },
+    { x: 464, y: 320, width: 160, height: 32 },
+    { x: 320, y: 240, width: 160, height: 32 }
 ]
 
 function createPlayer(id) {
     return {
         id,
         count: 0,
-        x: id === 1 ? 630 : 40,
-        y: 400,
-        width: 30,
-        height: 60,
+        x: id === 1 ? 744 : 16,
+        y: WORLD_HEIGHT - 80,
+        width: 40,
+        height: 48,
         speed: 180,
         color: id === 1 ? "#0d55f2" : "#f80735",
         velocityY: 0,
@@ -36,7 +42,7 @@ function createPlayer(id) {
 function createGift() {
     return {
         isCatch: false,
-        x: Math.floor(Math.random() * 681),
+        x: Math.floor(Math.random() * (WORLD_WIDTH - 20 + 1)),
         y: 0,
         width: 20,
         height: 20,
@@ -170,7 +176,7 @@ function updatePlayer(player, input) {
         }
     }
     if (input.right) {
-        const nextX = Math.min(700 - player.width, player.x + player.speed * deltaTime)
+        const nextX = Math.min(WORLD_WIDTH - player.width, player.x + player.speed * deltaTime)
         if (PLATFORMS.every(platform => intersectsHorizontally(player, nextX, platform))) {
             player.x = nextX
         }

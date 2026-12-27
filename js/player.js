@@ -7,11 +7,11 @@ export const player1 = {
     id: 1,
     count: 0,
 
-    x: canv.width - 70,
-    y: canv.height - 100,
+    x: canv.width - 56,
+    y: canv.height - 80,
 
-    width: 30,
-    height: 60,
+    width: 40,
+    height: 48,
 
     speed: 180,
     color: "#0d55f2",
@@ -27,11 +27,11 @@ export const player2 = {
     id: 2,
     count: 0,
 
-    x: 40,
-    y: canv.height - 100,
+    x: 16,
+    y: canv.height - 80,
 
-    width: 30,
-    height: 60,
+    width: 40,
+    height: 48,
 
     speed: 180,
     color: "#f80735",
@@ -44,13 +44,13 @@ export const player2 = {
 }
 
 export function resetPlsyers() {
-    player1.x = canv.width - 70
-    player1.y = canv.height - 100
+    player1.x = canv.width - 56
+    player1.y = canv.height - 80
     player1.velocityY = 0
     player1.isGrounded = false
 
-    player2.x = 40
-    player2.y = canv.height - 100
+    player2.x = 16
+    player2.y = canv.height - 80
     player2.velocityY = 0
     player2.isGrounded = false
 }

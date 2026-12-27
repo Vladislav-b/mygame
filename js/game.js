@@ -1,6 +1,6 @@
 import { player1, player2, resetPlsyers } from "./player.js"
 import updatePlayers from "./player.js"
-import { drawPlayers, drawPlatforms, drawGift } from "./renderer.js"
+import { drawRoom, drawPlayers, drawPlatforms, drawGift } from "./renderer.js"
 import { checkPlatformsCollision, checkGiftCollision } from "./collision.js"
 import { canv, ctx } from "./canvas.js"
 import { platforms } from "./platforms.js"
@@ -24,8 +24,7 @@ export default function gameLoop(timestamp) {
             closeModal()
         }
 
-        ctx.fillStyle = "#fdc602"
-        ctx.fillRect(0, 0, canv.width, canv.height)
+        drawRoom()
         drawPlatforms()
         drawPlayers()
         drawGift()
@@ -51,9 +50,7 @@ export default function gameLoop(timestamp) {
 
     deltaTime = Math.min(deltaTime, 0.05)
 
-    ctx.fillStyle = "#fdc602"
-    ctx.fillRect(0, 0, canv.width, canv.height)
-
+    drawRoom()
     drawPlatforms()
 
     updatePlayers(deltaTime)

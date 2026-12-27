@@ -1,20 +1,44 @@
 export const platforms = [
     {
         x: 0,
-        y: 480,
-        width: 700,
-        height: 20,
+        y: 544,
+        width: 800,
+        height: 32,
     },
     {
-        x: 80,
-        y: 420,
-        width: 200,
-        height: 20
+        x: 64,
+        y: 464,
+        width: 192,
+        height: 32
     },
     {
-        x: 370,
-        y: 350,
-        width: 100,
-        height: 20
+        x: 544,
+        y: 464,
+        width: 192,
+        height: 32
+    },
+    {
+        x: 304,
+        y: 400,
+        width: 192,
+        height: 32
+    },
+    {
+        x: 176,
+        y: 320,
+        width: 160,
+        height: 32
+    },
+    {
+        x: 464,
+        y: 320,
+        width: 160,
+        height: 32
+    },
+    {
+        x: 320,
+        y: 240,
+        width: 160,
+        height: 32
     }
 ]

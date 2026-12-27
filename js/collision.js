@@ -10,7 +10,7 @@ function checkPlatformsCollision(player, platforms, deltaTime) {
         const currentBottom = player.y + player.height
 
         const landed = 
-            previousBottom <= platform.y &&
+            previousBottom <= platform.y + 1 &&
             currentBottom >= platform.y
 
         const previousTop = player.y - player.velocityY * deltaTime
